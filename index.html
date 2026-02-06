@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine Proposal</title>
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffe5ec;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        #celebrate-toggle { 
+            display: none; 
+        }
+
+        /* THE CARD */
+        .card {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        /* CSS HEART TRAIL HACK */
+        .card::before, .card::after {
+            content: '❤️';
+            position: absolute;
+            top: 50%;
+            font-size: 2rem;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .card:hover::before {
+            animation: floatHeart 2s infinite;
+            left: -50px;
+        }
+
+        .card:hover::after {
+            animation: floatHeart 2s infinite 1s;
+            right: -50px;
+        }
+
+        @keyframes floatHeart {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+
+        h1 { 
+            color: #ff4d6d; 
+            margin-bottom: 30px; 
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .yes-btn {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 100;
+        }
+
+        /* THE NO-BUTTON SMOOTH LOGIC */
+        .no-area {
+            position: relative;
+            width: 120px;
+            height: 60px;
+        }
+
+        .no-btn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute;
+            left: 0;
+            top: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            pointer-events: none; /* Mouse passes through to triggers */
+        }
+
+        /* INVISIBLE TRIGGERS - Large areas to prevent flickering */
+        .trigger {
+            position: absolute;
+            width: 150px;
+            height: 100px;
+            z-index: 50;
+            /* background: rgba(0,0,0,0.05); */
+        }
+
+        /* Position triggers around the button */
+        .t-top { top: -80px; left: -15px; }
+        .t-bottom { bottom: -80px; left: -15px; }
+        .t-left { left: -100px; top: -20px; }
+        .t-right { right: -100px; top: -20px; }
+
+        /* Smooth Moves */
+        .t-top:hover ~ .no-btn { transform: translateY(150px); }
+        .t-bottom:hover ~ .no-btn { transform: translateY(-150px); }
+        .t-left:hover ~ .no-btn { transform: translateX(180px); }
+        .t-right:hover ~ .no-btn { transform: translateX(-180px); }
+
+        /* CELEBRATION */
+        .celebration {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: white;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        #celebrate-toggle:checked ~ .celebration {
+            display: flex;
+        }
+
+        .cat-emoji { 
+            font-size: 80px; 
+        }
+
+        /* FOOTER */
+        .footer {
+            position: fixed;
+            bottom: 10px;
+            width: 100%;
+            text-align: center;
+            font-size: 14px;
+            color: #ff4d6d;
+            font-weight: bold;
+            opacity: 0.8;
+        }
+        a{
+            text-decoration: none;
+            color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="celebrate-toggle">
+
+    <div class="card">
+        <div class="cat-emoji">🐱</div>
+        <h1>Will you be my Valentine?</h1>
+        
+        <div class="btn-group">
+            <label for="celebrate-toggle" class="btn yes-btn">Yes</label>
+            
+            <div class="no-area">
+                <div class="trigger t-top"></div>
+                <div class="trigger t-bottom"></div>
+                <div class="trigger t-left"></div>
+                <div class="trigger t-right"></div>
+                
+                <button class="btn no-btn">No</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="celebration">
+        <h1 style="font-size: 3rem;">YAY! 🎉</h1>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExNHJtZzZycWp3eGZ6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6ZzR6JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/l0MYt5jPR6QX5pnqM/giphy.gif" width="300">
+        <p>I knew you'd say yes! ❤️</p>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        © 2026 Valentine Proposal | All Rights Reserved ❤️
+         <p>Author: MEHEDI IMAM</p>
+  <p><a href="imammridoul@gmail.com">imammridoul@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>
